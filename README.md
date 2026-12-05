@@ -1,4 +1,5 @@
-      <!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -140,7 +141,80 @@ img {
 
 .scroll-link {
     display: inline-block;
-    .section-title {
+    margin-top: 15px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--wine);
+    border-bottom: 1px solid var(--rose);
+    padding-bottom: 7px;
+}
+
+.decor {
+    position: absolute;
+    color: #a66b77;
+    opacity: .35;
+    font-size: 25px;
+}
+
+.decor.one {
+    top: 12%;
+    left: 10%;
+}
+
+.decor.two {
+    bottom: 13%;
+    right: 10%;
+}
+
+.decor.three {
+    top: 25%;
+    right: 9%;
+    font-size: 15px;
+}
+
+/* NAVIGATION */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #f8f0e7ed;
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid #54253215;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 17px 10px;
+}
+
+nav a {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--wine);
+}
+
+nav a:hover {
+    color: var(--rose);
+}
+
+/* GENERAL SECTIONS */
+
+section.content {
+    max-width: 780px;
+    margin: auto;
+    padding: 95px 25px;
+}
+
+.section-label {
+    color: var(--rose);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.section-title {
     font-family: 'Playfair Display', serif;
     color: var(--wine);
     font-size: clamp(34px, 8vw, 48px);
@@ -425,9 +499,89 @@ footer small {
     opacity: 0;
     transform: translateY(20px);
     transition: opacity .8s ease, transform .8s ease;
-  }
+}
 
-      <a href="#music">MUSIC</a>
+.fade.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width: 480px) {
+    nav {
+        gap: 17px;
+    }
+
+    nav a {
+        font-size: 9px;
+    }
+
+    .music-player {
+        padding: 17px;
+        gap: 15px;
+    }
+
+    .album-cover {
+        width: 85px;
+        height: 85px;
+    }
+
+    .music-info h3 {
+        font-size: 17px;
+    }
+
+    .letter {
+        padding: 27px 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOMEPAGE -->
+
+<header class="intro" id="home">
+
+    <span class="decor one">✿</span>
+    <span class="decor two">♡</span>
+    <span class="decor three">✧</span>
+
+    <div class="intro-content">
+
+        <p class="eyebrow">a collection of little things</p>
+
+        <h1>a little place<br>
+        called <em>you.</em></h1>
+
+        <p class="intro-subtitle">
+            some things are too lovely to keep to myself.
+        </p>
+
+        <div class="hero-photo">
+            <img
+                src="kim.png"
+                alt="A favorite photograph"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+            >
+            <div class="photo-fallback" style="display:none;">
+                your favorite picture goes here ♡
+            </div>
+        </div>
+
+        <a href="#about" class="scroll-link">
+            take a little look ↓
+        </a>
+
+    </div>
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#little-things">LITTLE THINGS</a>
+    <a href="#music">MUSIC</a>
     <a href="#letter">LETTER</a>
 </nav>
 
@@ -501,7 +655,7 @@ footer small {
 
     </div>
 
-    </section>
+</section>
 
 <!-- MUSIC -->
 
@@ -669,6 +823,7 @@ playButton.addEventListener("click", async function() {
 });
 
 audio.addEventListener("play", updatePlayer);
+audio.addEventListener("play", updatePlayer);
 audio.addEventListener("pause", updatePlayer);
 audio.addEventListener("ended", updatePlayer);
 
@@ -709,3 +864,4 @@ if ("IntersectionObserver" in window) {
 
 </body>
 </html>
+
